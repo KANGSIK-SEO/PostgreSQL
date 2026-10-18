@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+  <defs>
+    <style>
+      .term-text { font-family: "D2Coding", "NanumGothicCoding", monospace; font-size: 13.5px; fill: #d4d4d4; white-space: pre; }
+      .prompt { fill: #4ec9b0; font-weight: bold; }
+      .comment { fill: #6a9955; font-style: italic; }
+      .keyword { fill: #569cd6; font-weight: bold; }
+      .err { fill: #f85149; font-weight: bold; }
+      .warn { fill: #d29922; }
+      .succ { fill: #7ee787; }
+      .null-text { fill: #ff7b72; font-style: italic; font-weight: bold; }
+    </style>
+  </defs>
+  <rect width="1000" height="620" fill="#141414" rx="10"/>
+  <rect x="1" y="1" width="998" height="618" fill="#1e1e1e" rx="9" stroke="#3c3c3c" stroke-width="2"/>
+  <rect x="1" y="1" width="998" height="54" fill="#2d2d2d" rx="9" />
+  <line x1="1" y1="55" x2="999" y2="55" stroke="#3c3c3c" stroke-width="1"/>
+  <circle cx="25" cy="28" r="6.5" fill="#ff5f56"/>
+  <circle cx="45" cy="28" r="6.5" fill="#ffbd2e"/>
+  <circle cx="65" cy="28" r="6.5" fill="#27c93f"/>
+  <text x="500" y="33" font-family="NanumGothic, sans-serif" font-size="15" font-weight="bold" fill="#cccccc" text-anchor="middle">Q3. REFERENCES 키워드 = Foreign Key(외래키) 공식 증명</text>
+<rect x="830" y="16" width="130" height="28" rx="6" fill="#238636"/>
+    <text x="895" y="35" font-family="NanumGothic, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">✅ SUCCESS 성공</text>
+  <rect x="25" y="70" width="950" height="44" rx="6" fill="#263238" stroke="#37474f" stroke-width="1"/>
+  <text x="40" y="97" font-family="NanumGothic, sans-serif" font-size="14" fill="#80cbc4" font-weight="bold">📌 SQL 표준에서 &#x27;REFERENCES 부모테이블(PK)&#x27; 구문은 해당 컬럼을 외래키(FOREIGN KEY)로 자동 선언합니다.</text>
+  <text x="25" y="145" class="term-text prompt">public_art_minimal=# <tspan class="comment">-- information_schema를 통한 외래키 제약조건 메타데이터 확인</tspan></text>
+  <text x="25" y="165" class="term-text keyword">-- PostgreSQL 카탈로그(\d artworks)를 통해 REFERENCES 키워드가 생성한 외래키(FK) 확인</text>
+  <text x="25" y="185" class="term-text keyword">SELECT</text>
+  <text x="25" y="205" class="term-text keyword">    tc.table_name, kcu.column_name, ccu.table_name AS foreign_table_name,</text>
+  <text x="25" y="225" class="term-text keyword">    ccu.column_name AS foreign_column_name, tc.constraint_name</text>
+  <text x="25" y="245" class="term-text keyword">FROM information_schema.table_constraints AS tc</text>
+  <text x="25" y="265" class="term-text keyword">JOIN information_schema.key_column_usage AS kcu ON tc.constraint_name = kcu.constraint_name</text>
+  <text x="25" y="285" class="term-text keyword">JOIN information_schema.constraint_column_usage AS ccu ON ccu.constraint_name = tc.constraint_name</text>
+  <text x="25" y="305" class="term-text keyword">WHERE tc.constraint_type = &#x27;FOREIGN KEY&#x27; AND tc.table_name IN (&#x27;artworks&#x27;, &#x27;curation_logs&#x27;)</text>
+  <text x="25" y="325" class="term-text keyword">ORDER BY tc.table_name, kcu.column_name;</text>
+  <line x1="25" y1="345" x2="975" y2="345" stroke="#333" stroke-width="1"/>
+  <text x="25" y="355" class="term-text">table_name   |    column_name    | foreign_table_name | foreign_column_name |         constraint_name         </text>
+  <text x="25" y="375" class="term-text">---------------+-------------------+--------------------+---------------------+---------------------------------</text>
+  <text x="25" y="395" class="term-text"> artworks      | artist_id         | artists            | artist_id           | artworks_artist_id_fkey</text>
+  <text x="25" y="415" class="term-text"> artworks      | classification_id | classifications    | classification_id   | artworks_classification_id_fkey</text>
+  <text x="25" y="435" class="term-text"> artworks      | department_id     | departments        | department_id       | artworks_department_id_fkey</text>
+  <text x="25" y="455" class="term-text"> curation_logs | artwork_id        | artworks           | artwork_id          | curation_logs_artwork_id_fkey</text>
+  <text x="25" y="475" class="term-text">(4 rows)</text>
+</svg>

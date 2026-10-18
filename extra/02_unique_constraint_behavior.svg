@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+  <defs>
+    <style>
+      .term-text { font-family: "D2Coding", "NanumGothicCoding", monospace; font-size: 13.5px; fill: #d4d4d4; white-space: pre; }
+      .prompt { fill: #4ec9b0; font-weight: bold; }
+      .comment { fill: #6a9955; font-style: italic; }
+      .keyword { fill: #569cd6; font-weight: bold; }
+      .err { fill: #f85149; font-weight: bold; }
+      .warn { fill: #d29922; }
+      .succ { fill: #7ee787; }
+      .null-text { fill: #ff7b72; font-style: italic; font-weight: bold; }
+    </style>
+  </defs>
+  <rect width="1000" height="560" fill="#141414" rx="10"/>
+  <rect x="1" y="1" width="998" height="558" fill="#1e1e1e" rx="9" stroke="#3c3c3c" stroke-width="2"/>
+  <rect x="1" y="1" width="998" height="54" fill="#2d2d2d" rx="9" />
+  <line x1="1" y1="55" x2="999" y2="55" stroke="#3c3c3c" stroke-width="1"/>
+  <circle cx="25" cy="28" r="6.5" fill="#ff5f56"/>
+  <circle cx="45" cy="28" r="6.5" fill="#ffbd2e"/>
+  <circle cx="65" cy="28" r="6.5" fill="#27c93f"/>
+  <text x="500" y="33" font-family="NanumGothic, sans-serif" font-size="15" font-weight="bold" fill="#cccccc" text-anchor="middle">Q2. UNIQUE (source_code, name) 복합 고유 제약조건 동작 원리</text>
+<rect x="830" y="16" width="130" height="28" rx="6" fill="#e5534b"/>
+    <text x="895" y="35" font-family="NanumGothic, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">❌ ERROR 방지됨</text>
+  <rect x="25" y="70" width="950" height="44" rx="6" fill="#263238" stroke="#37474f" stroke-width="1"/>
+  <text x="40" y="97" font-family="NanumGothic, sans-serif" font-size="14" fill="#80cbc4" font-weight="bold">📌 독립 컬럼이 아닌 (소장기관, 부서명) 두 컬럼의 조합이 유일해야 함을 보장합니다.</text>
+  <text x="25" y="145" class="term-text prompt">public_art_minimal=# <tspan class="comment">-- 복합 UNIQUE 제약조건 위반 및 허용 테스트</tspan></text>
+  <text x="25" y="165" class="term-text keyword">-- [1단계 성공] &#x27;aic&#x27; 미술관에 &#x27;European Paintings&#x27; 부서 등록 -&gt; (aic, European Paintings) 신규 조합 성공!</text>
+  <text x="25" y="185" class="term-text keyword">INSERT INTO departments (source_code, museum_name, name)</text>
+  <text x="25" y="205" class="term-text keyword">VALUES (&#x27;aic&#x27;, &#x27;Art Institute of Chicago&#x27;, &#x27;European Paintings&#x27;);</text>
+  <text x="25" y="225" class="term-text keyword"></text>
+  <text x="25" y="245" class="term-text keyword">-- [2단계 실패] &#x27;met&#x27; 미술관에 이미 존재하는 &#x27;European Paintings&#x27; 부서 중복 등록 시도!</text>
+  <text x="25" y="265" class="term-text keyword">INSERT INTO departments (source_code, museum_name, name)</text>
+  <text x="25" y="285" class="term-text keyword">VALUES (&#x27;met&#x27;, &#x27;Duplicate Test Museum&#x27;, &#x27;European Paintings&#x27;);</text>
+  <line x1="25" y1="305" x2="975" y2="305" stroke="#333" stroke-width="1"/>
+  <text x="25" y="315" class="term-text succ">[1단계: 다른 미술관(aic)의 동일 부서명 등록 -&gt; 성공 (INSERT 0 1)]</text>
+  <text x="25" y="335" class="term-text succ">INSERT 0 1</text>
+  <text x="25" y="355" class="term-text"></text>
+  <text x="25" y="375" class="term-text">[2단계: 동일 미술관(met)의 중복 부서명 등록 -&gt; 복합 UNIQUE 제약조건으로 즉시 차단!]</text>
+  <text x="25" y="395" class="term-text err">ERROR:  duplicate key value violates unique constraint &quot;departments_source_code_name_key&quot;</text>
+  <text x="25" y="415" class="term-text warn">DETAIL:  Key (source_code, name)=(met, European Paintings) already exists.</text>
+</svg>

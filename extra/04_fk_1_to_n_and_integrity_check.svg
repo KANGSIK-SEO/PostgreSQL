@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="880" viewBox="0 0 1000 880">
+  <defs>
+    <style>
+      .term-text { font-family: "D2Coding", "NanumGothicCoding", monospace; font-size: 13.5px; fill: #d4d4d4; white-space: pre; }
+      .prompt { fill: #4ec9b0; font-weight: bold; }
+      .comment { fill: #6a9955; font-style: italic; }
+      .keyword { fill: #569cd6; font-weight: bold; }
+      .err { fill: #f85149; font-weight: bold; }
+      .warn { fill: #d29922; }
+      .succ { fill: #7ee787; }
+      .null-text { fill: #ff7b72; font-style: italic; font-weight: bold; }
+    </style>
+  </defs>
+  <rect width="1000" height="880" fill="#141414" rx="10"/>
+  <rect x="1" y="1" width="998" height="878" fill="#1e1e1e" rx="9" stroke="#3c3c3c" stroke-width="2"/>
+  <rect x="1" y="1" width="998" height="54" fill="#2d2d2d" rx="9" />
+  <line x1="1" y1="55" x2="999" y2="55" stroke="#3c3c3c" stroke-width="1"/>
+  <circle cx="25" cy="28" r="6.5" fill="#ff5f56"/>
+  <circle cx="45" cy="28" r="6.5" fill="#ffbd2e"/>
+  <circle cx="65" cy="28" r="6.5" fill="#27c93f"/>
+  <text x="500" y="33" font-family="NanumGothic, sans-serif" font-size="15" font-weight="bold" fill="#cccccc" text-anchor="middle">Q4. 1:N 관계 검증 및 부모 없는 값(Ghost FK) 입력 차단 입증</text>
+<rect x="830" y="16" width="130" height="28" rx="6" fill="#e5534b"/>
+    <text x="895" y="35" font-family="NanumGothic, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">❌ ERROR 방지됨</text>
+  <rect x="25" y="70" width="950" height="44" rx="6" fill="#263238" stroke="#37474f" stroke-width="1"/>
+  <text x="40" y="97" font-family="NanumGothic, sans-serif" font-size="14" fill="#80cbc4" font-weight="bold">📌 FK 제약조건에 의해 부모 테이블에 없는 외래키 값은 INSERT/UPDATE 시 즉시 에러를 발생시켜 무결성을 보호합니다.</text>
+  <text x="25" y="145" class="term-text prompt">public_art_minimal=# <tspan class="comment">-- 1:N 집계 확인 및 부모 없는 외래키 삽입 에러 테스트</tspan></text>
+  <text x="25" y="165" class="term-text keyword">-- [실제 존재하는 1:N 관계 4개 중 2개 검증]</text>
+  <text x="25" y="185" class="term-text keyword">-- 관계 1: artists(1) : artworks(N) -&gt; 화가 1명이 그린 여러 작품 목록</text>
+  <text x="25" y="205" class="term-text keyword">SELECT a.name AS artist_name, COUNT(w.artwork_id) AS artwork_count</text>
+  <text x="25" y="225" class="term-text keyword">FROM artists a JOIN artworks w ON a.artist_id = w.artist_id</text>
+  <text x="25" y="245" class="term-text keyword">GROUP BY a.name HAVING COUNT(w.artwork_id) &gt;= 5 ORDER BY artwork_count DESC LIMIT 3;</text>
+  <text x="25" y="265" class="term-text keyword"></text>
+  <text x="25" y="285" class="term-text keyword">-- [무결성 테스트 1] 화가 테이블(artists)에 존재하지 않는 가짜 화가 ID(99999)로 작품 등록 시도!</text>
+  <text x="25" y="305" class="term-text keyword">INSERT INTO artworks (source_code, source_object_id, title, artist_id, department_id, classification_id)</text>
+  <text x="25" y="325" class="term-text keyword">VALUES (&#x27;met&#x27;, &#x27;INVALID_FK_TEST&#x27;, &#x27;유령 화가의 작품&#x27;, 99999, 1, 1);</text>
+  <text x="25" y="345" class="term-text keyword"></text>
+  <text x="25" y="365" class="term-text keyword">-- [무결성 테스트 2] 작품 테이블(artworks)에 존재하지 않는 가짜 작품 ID(99999)로 검수기록 등록 시도!</text>
+  <text x="25" y="385" class="term-text keyword">INSERT INTO curation_logs (artwork_id, curator_name, action, action_date)</text>
+  <text x="25" y="405" class="term-text keyword">VALUES (99999, &#x27;김도슨트&#x27;, &#x27;등록검수&#x27;, &#x27;2026-10-18&#x27;);</text>
+  <line x1="25" y1="425" x2="975" y2="425" stroke="#333" stroke-width="1"/>
+  <text x="25" y="435" class="term-text">[1:N 관계 입증: 화가 1명당 여러 점의 작품(N)이 연결됨]</text>
+  <text x="25" y="455" class="term-text">  artist_name   | artwork_count </text>
+  <text x="25" y="475" class="term-text">----------------+---------------</text>
+  <text x="25" y="495" class="term-text"> Edgar Degas    |             7</text>
+  <text x="25" y="515" class="term-text"> Albrecht Dürer |             7</text>
+  <text x="25" y="535" class="term-text"> Tiffany &amp; Co.  |             6</text>
+  <text x="25" y="555" class="term-text">(3 rows)</text>
+  <text x="25" y="575" class="term-text"></text>
+  <text x="25" y="595" class="term-text"></text>
+  <text x="25" y="615" class="term-text">[참조무결성 차단 1: 없는 artist_id(99999) 등록 시도 차단]</text>
+  <text x="25" y="635" class="term-text err">ERROR:  insert or update on table &quot;artworks&quot; violates foreign key constraint &quot;artworks_artist_id_fkey&quot;</text>
+  <text x="25" y="655" class="term-text warn">DETAIL:  Key (artist_id)=(99999) is not present in table &quot;artists&quot;.</text>
+  <text x="25" y="675" class="term-text"></text>
+  <text x="25" y="695" class="term-text">[참조무결성 차단 2: 없는 artwork_id(99999) 등록 시도 차단]</text>
+  <text x="25" y="715" class="term-text err">ERROR:  insert or update on table &quot;curation_logs&quot; violates foreign key constraint &quot;curation_logs_artwork_id_fkey&quot;</text>
+  <text x="25" y="735" class="term-text warn">DETAIL:  Key (artwork_id)=(99999) is not present in table &quot;artworks&quot;.</text>
+</svg>
